@@ -36,11 +36,16 @@ Each app is also attached as its own zip, for example `Ledger-win-x64.zip`:
 
 ## Good to know
 - **Keyring:** the first start asks you to choose a master password. **There is no way to recover it if you forget it.** That's what keeps the vault safe.
-- **Sundown:** repair works straight away. Splitting songs into stems needs a one-time engine install from inside the app (**Separation engine › Install**): about 4 GB with an NVIDIA graphics card, about 1 GB without one. Before that, install:
-  - [Python 3.12](https://www.python.org/downloads/release/python-31210/) (tick "Add python.exe to PATH"; 3.13 and newer won't work yet);
-  - ffmpeg: open PowerShell and run `winget install Gyan.FFmpeg`.
+- **Sundown:** sets itself up.
+  - The first time it starts, it installs **ffmpeg** in the background if your PC doesn't have it.
+  - Splitting songs into stems needs a one-time engine install from inside the app (**Separation engine › Install**): about 4 GB with an NVIDIA graphics card, about 1 GB without one. It installs **Python 3.12** first if needed.
+  - Both are installed for you only, with no admin password.
 - **Ledger:** **Ask Ledger** (Ctrl+K) can answer questions about a sheet using Claude, if you save your own Anthropic API key in Keyring as `ANTHROPIC_API_KEY`. Everything else works without it.
-- **Updating:** download the newest Setup and run it; it installs over the old version. Your data is kept separately in `%APPDATA%\Nocturne`, so it isn't lost.
+- **Updates are automatic** for apps installed with Setup:
+  - The apps check this page every few hours and download a new version in the background.
+  - They ask once: **Restart and update**, or **Later**. Later means it installs by itself when you close the app.
+  - Your data is kept separately in `%APPDATA%\Nocturne`, so nothing is lost.
+  - The zip versions don't update themselves; download the new zip instead.
 
 ## Licences
 - Keyring, Vellum, Sundown and Inkwell are MIT-licensed.
