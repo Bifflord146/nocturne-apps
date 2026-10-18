@@ -13,13 +13,26 @@ Five free Windows desktop apps. They're all local: no accounts, no cloud, and yo
 | **Inkwell** | Word-style word processor. Opens and saves real `.docx` files. |
 
 ## Install
-1. Open the **[latest release](../../releases/latest)** and, under **Assets**, download the zip for each app you want, for example `Ledger-win-x64.zip`.
-2. Right-click the zip › **Extract All…**, and put the folder somewhere permanent, such as `Documents\Apps`.
-3. Open the folder and double-click the app (`Ledger.exe`, and so on).
-   - Windows may say **"Windows protected your PC"**, because the apps aren't code-signed. Click **More info › Run anyway**. It only asks the first time.
-4. Each app adds itself to the Start menu under **Nocturne** the first time it runs.
+1. Open the **[latest release](../../releases/latest)** and, under **Assets**, download **`Nocturne-Setup-….exe`** (about 220 MB, with all five apps inside).
+2. Run it. Windows will probably say **"Windows protected your PC"**, because the apps aren't code-signed. Click **More info › Run anyway**.
+3. Tick the apps you want and click through.
+   - It installs just for you: no admin password is needed.
+   - The apps appear in the Start menu under **Nocturne**.
+   - You can also add them to "Open with" for PDFs, spreadsheets and Word files. They're never made the default app.
+4. **To add or remove an app later**, run Setup again and change the ticks.
+5. **To uninstall everything**, go to Settings › Apps › **Nocturne** › Uninstall. Your passwords, documents and settings are kept.
 
 Requirements: Windows 10 or 11, 64-bit.
+
+<details>
+<summary>Prefer no installer? Use the zips instead</summary>
+
+Each app is also attached as its own zip, for example `Ledger-win-x64.zip`:
+1. Before extracting, right-click the zip › **Properties** › tick **Unblock** › **OK**. This stops the "Windows protected your PC" warning.
+2. Extract it somewhere permanent and run the `.exe` inside.
+   - It adds itself to the Start menu the first time it runs.
+   - To remove it, delete the folder.
+</details>
 
 ## Good to know
 - **Keyring:** the first start asks you to choose a master password. **There is no way to recover it if you forget it.** That's what keeps the vault safe.
@@ -27,8 +40,7 @@ Requirements: Windows 10 or 11, 64-bit.
   - [Python 3.12](https://www.python.org/downloads/release/python-31210/) (tick "Add python.exe to PATH"; 3.13 and newer won't work yet);
   - ffmpeg: open PowerShell and run `winget install Gyan.FFmpeg`.
 - **Ledger:** **Ask Ledger** (Ctrl+K) can answer questions about a sheet using Claude, if you save your own Anthropic API key in Keyring as `ANTHROPIC_API_KEY`. Everything else works without it.
-- **Inkwell:** to open `.docx` files in Inkwell, right-click one › **Open with › Choose another app**, then browse to `Inkwell.exe`.
-- **Updating:** download the new zip and replace the old folder. Your data is kept separately in `%APPDATA%\Nocturne`, so it isn't lost.
+- **Updating:** download the newest Setup and run it; it installs over the old version. Your data is kept separately in `%APPDATA%\Nocturne`, so it isn't lost.
 
 ## Licences
 - Keyring, Vellum, Sundown and Inkwell are MIT-licensed.
