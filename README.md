@@ -49,6 +49,6 @@ Each app is also attached as its own zip, for example `Ledger-win-x64.zip`:
   - Your data is kept separately in `%APPDATA%\Nocturne`, so nothing is lost.
   - The zip versions don't update themselves; download the new zip instead.
 
-## Licences
+## Licenses
 - Lockbox, Vellum, Sundown and Inkwell are MIT-licensed.
 - Ledger is GPL-3.0, because it's built on [HyperFormula](https://hyperformula.handsontable.com/). Its full source code is attached to every release as `Ledger-source.zip`.
