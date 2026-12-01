@@ -6,7 +6,7 @@ Five free Windows desktop apps. They're all local: no accounts, no cloud, and yo
 
 | App | What it is |
 |---|---|
-| **Keyring** | Password manager: logins, API keys, cards, Wi-Fi, two-factor codes, secure notes. Encrypted on your PC. Lives in the tray; **Ctrl+Alt+K** opens quick access. |
+| **Lockbox** | Password manager and authenticator: logins, API keys, cards, Wi-Fi, secure notes, and two-factor (2FA) codes with a PIN and Windows Hello, shown beside the login they belong to. Encrypted on your PC. Lives in the tray; **Ctrl+Alt+K** opens quick access. Replaces Keyring and keeps its vault. |
 | **Vellum** | PDF viewer, editor and signer: fill forms, mark up, rearrange pages, and sign with a real digital signature. |
 | **Ledger** | Excel-style spreadsheets. Opens and saves real `.xlsx` files, with formulas, sorting, filters, and crash recovery. |
 | **Sundown** | Splits a song into stems (vocals, drums, bass, other) and repairs recordings: hum, hiss, rumble, clipping. |
@@ -35,12 +35,14 @@ Each app is also attached as its own zip, for example `Ledger-win-x64.zip`:
 </details>
 
 ## Good to know
-- **Keyring:** the first start asks you to choose a master password. **There is no way to recover it if you forget it.** That's what keeps the vault safe.
+- **Lockbox:** the first start asks you to choose a master password. **There is no way to recover it if you forget it.** That's what keeps the vault safe.
+  - **Had Keyring?** Lockbox replaces it. Your vault, master password and settings carry over as they are; Setup (or the automatic update) removes Keyring and starts Lockbox in its place. With the zips: quit Keyring (tray icon › Quit), start Lockbox, then delete Keyring's folder.
+  - Two-factor codes: tray icon › **Two-factor codes**. They have their own PIN, and can use Windows Hello. Import from Aegis, 2FAS or a Google Authenticator export, or scan a QR code on screen.
 - **Sundown:** sets itself up.
   - The first time it starts, it installs **ffmpeg** in the background if your PC doesn't have it.
   - Splitting songs into stems needs a one-time engine install from inside the app (**Separation engine › Install**): about 4 GB with an NVIDIA graphics card, about 1 GB without one. It installs **Python 3.12** first if needed.
   - Both are installed for you only, with no admin password.
-- **Ledger:** **Ask Ledger** (Ctrl+K) can answer questions about a sheet using Claude, if you save your own Anthropic API key in Keyring as `ANTHROPIC_API_KEY`. Everything else works without it.
+- **Ledger:** **Ask Ledger** (Ctrl+K) can answer questions about a sheet using Claude, if you save your own Anthropic API key in Lockbox as `ANTHROPIC_API_KEY`. Everything else works without it.
 - **Updates are automatic** for apps installed with Setup:
   - The apps check this page every few hours and download a new version in the background.
   - They ask once: **Restart and update**, or **Later**. Later means it installs by itself when you close the app.
@@ -48,5 +50,5 @@ Each app is also attached as its own zip, for example `Ledger-win-x64.zip`:
   - The zip versions don't update themselves; download the new zip instead.
 
 ## Licences
-- Keyring, Vellum, Sundown and Inkwell are MIT-licensed.
+- Lockbox, Vellum, Sundown and Inkwell are MIT-licensed.
 - Ledger is GPL-3.0, because it's built on [HyperFormula](https://hyperformula.handsontable.com/). Its full source code is attached to every release as `Ledger-source.zip`.
